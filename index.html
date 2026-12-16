@@ -137,6 +137,7 @@ main{grid-template-columns:minmax(0,1fr) !important}
 @media (max-width:800px){#declGrid{grid-template-columns:1fr}}
 #declGrid .chk{height:auto;min-height:var(--h);line-height:1.35}
 .report{overflow-x:auto;background:#fff}
+.gomenu .goitem small{color:#fff!important}
 .report table{font-size:inherit}
 .report td,.report th{border:none;padding:0}
 @media (min-width:701px){.drow + .drow .lbl{display:none}.drow + .drow{margin-top:-2px}}
@@ -531,7 +532,7 @@ body.tkprint #inputs,body.tkprint #results>.card~.card,body.tkprint footer{displ
   <div style="display:flex;gap:8px;margin-top:12px"><button class="btn primary" id="impOk">קליטה לטופס</button><button class="btn" id="impCancel">ביטול</button></div></div></div>
 <footer>טיקטין תכנון חשמל · <span id="ver2"></span></footer>
 <script>
-const VERSION = 'V15';
+const VERSION = 'V16';
 const VDATE = '16.12.2026';
 const APP_TITLE = 'מסמך פתיחת הזמנות חברת חשמל לפרויקט';
 const APP_SHORT = 'פתיחת הזמנות חח״י';
@@ -719,7 +720,7 @@ const num = (v,d=0) => { const x=parseFloat(String(v).replace(',','.')); return 
 const fmt=(v,d=1)=> (Math.round(v*10**d)/10**d).toLocaleString('he-IL');
 const esc = v => String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const SZ = c => c ? c.toUpperCase()+' אמפר' : '';
-const sizeOpts = (cur, empty='—') => `<option value="" ${!cur?'selected':''}>${empty}</option>`+BIG.map(c=>`<option value="${c}" ${cur===c?'selected':''}>${CONN_LBL(c)}</option>`).join('');
+const sizeOpts = (cur, empty='—') => `<option value="" ${!cur?'selected':''}>${empty}</option>`+(cur&&!BIG.includes(cur)?[cur,...BIG]:BIG).map(c=>`<option value="${c}" ${cur===c?'selected':''}>${CONN_LBL(c)}</option>`).join('');
 
 function renderTabs(){
   const el=document.getElementById('tabs');
@@ -1192,11 +1193,26 @@ const parkIn = i => !!PROJ.park.size && bldIndexOf(PROJ.park.loc)===i;
 // חדרים לפי שטח – רק כשלא הוזן מספר חדרים (דרוש לחישוב שיא הביקוש בטופס רוחב הפיר)
 const roomsByArea = a => { a=num(a,0); return !a?'5':(a<=75?'2-3':(a<=100?'4':(a<=130?'5':(a<=160?'6':'7')))); };
 const GO_APPS = [
-  {key:'meter-room', repo:'meter-room', title:'תכנון חדר מונים חברת חשמל', perBld:true},
-  {key:'shaft', repo:'iec-shaft', title:'חישוב רוחב פיר חברת חשמל מונים בקומות'},
-  {key:'guidelines', repo:'residential-guidelines', title:'הכנת הנחיות חשמל לפרויקט'}
+  {key:'iec-transformers', repo:'iec-transformers', title:'קביעת כמות שנאים (1.3)', ls:'tiktin_iec_tx', no:'1.3'},
+  {key:'guidelines', repo:'residential-guidelines', title:'הנחיות חשמל לפרויקט (2.2)', ls:'tiktin-arch-guidelines-v1', no:'2.2'},
+  {key:'generator', repo:'-tiktin-residential-connection-generator-calculator', title:'גדלי חיבורים וגנרטורים (2.1)', ls:'tiktin-gen-v2', no:'2.1'},
+  {key:'meter-room', repo:'meter-room', title:'תכנון חדר מונים (1.1)', perBld:true},
+  {key:'shaft', repo:'iec-shaft', title:'חישוב רוחב פיר חברת חשמל (1.2)'}
 ];
-function goState(key){
+const nm0 = x => String(x||'').trim().replace(/^(בניין|בנין)\s+/,'').trim();
+const X_SRC={public:'pub',office:'off',other:'oth'}, SRC_X={pub:'public',off:'office',oth:'other'};
+// הטופס במבנה המשותף לאפליקציות 1.3, 2.1 ו-2.2
+function formState(){
+  const notes=[], used=new Set();
+  const buildings=PROJ.list.map((b,i)=>{ const R=compute(b), nm=bldName(b,i);
+    const coms=PROJ.extras.filter(x=>x.size&&!xOnProj(x)&&bldIndexOf(x.loc)===i).map(x=>{ used.add(x); return {conn:x.size,count:Math.max(1,Math.round(num(x.qty,1))),...(X_SRC[x.type]?{src:X_SRC[x.type]}:{})}; });
+    return {name:nm0(nm)||nm, floors:R.N||'', units:R.units||'', perFloor:perFloorOf(b), cat:(R.N||num(b.height,0)>0||CAT_LBL[b.cat])?catEff(b):'', pub:b.pub||'', coms, list:[],
+      groups:R.units?b.groups.filter(g=>String(g.from).trim()!==''&&String(g.to).trim()!==''&&g.types.some(t=>num(t.count)>0)).map(g=>({from:g.from,to:g.to,types:g.types.filter(t=>num(t.count)>0).map(t=>({count:t.count,rooms:t.rooms||'',roomsEst:num(t.area,0)>0?roomsByArea(t.area):'',area:t.area||'',conn:t.conn||'',auto:t.auto}))})):[]}; });
+  const K=PROJ.park, at=bldIndexOf(K.loc);
+  return {project:PROJ.project.name||'', buildings, other:PROJ.extras.filter(x=>x.size&&!used.has(x)), notes,
+    park:{has:!!K.size, base:K.size||'', ev:K.evIncl?'':(K.ev.size||''), at:at>=0?(nm0(bldName(PROJ.list[at],at))||bldName(PROJ.list[at],at)):''}};
+}
+function goState(key,merge){
   const P=PROJ.project, i=PROJ.active, b=PROJ.list[i], R=compute(b);
   if(key==='meter-room'){
     const coms=bldConns(i), base=parkIn(i);
@@ -1211,20 +1227,36 @@ function goState(key){
       return {project:P.name||'', building:bldName(bb,j), floors:compute(bb).N, jordan:'no',
         groups:bb.groups.map(g=>({from:g.from, to:g.to, types:g.types.map(t=>({count:t.count, rooms:t.rooms||roomsByArea(t.area), area:t.area, conn:t.conn, auto:false}))}))}; })};
   }
+  const F=formState(), xs=x=>`${xDesc(x)} ${UP(x.size)}`;
+  if(key==='iec-transformers'){
+    if(F.other.length&&F.buildings.length){ F.other.forEach(x=>F.buildings[0].coms.push({conn:x.size,count:Math.max(1,Math.round(num(x.qty,1))),src:'gen'}));
+      F.notes.push(`חיבורים כלליים לפרויקט או במרתף (${F.other.map(xs).join(', ')}) נוספו לבניין ${F.buildings[0].name} – יש לאשר לאיזה חדר שנאים הם שייכים.`); }
+    if(merge&&!F.park.has) F.park=null;
+    return F;
+  }
+  if(key==='generator') return {project:F.project, buildings:F.buildings.map(b=>({name:b.name,floors:b.floors,cat:b.cat})), notes:[]};
   if(key==='guidelines'){
-    const pIdx=PROJ.park.size?bldIndexOf(PROJ.park.loc):-1;
-    return {project:{name:P.name||'', iso:String(P.num||'').replace(/\D/g,'').slice(0,7), dev:P.client||'', city:P.city||''},
-      buildings:PROJ.list.map((bb,j)=>{ const RR=compute(bb), cat=catEff(bb), cs=bldConns(j,['com','office','other']), m={};
-        cs.forEach(z=>m[z]=(m[z]||0)+1);
-        return {name:locShort(bldName(bb,j)), cat, units:String(RR.units||''), floors:String(RR.N||''), perFloor:String(perFloorOf(bb)),
-          meters:RR.units>100?'floors':'down', pubSize:(cat==='low'&&['3X40','3X63','3X80','3X100'].includes(UP(bb.pub)))?UP(bb.pub):'',
-          com:cs.length>0, comConns:cs.length?Object.entries(m).map(([sz,n])=>({sz,n:String(n)})):[{sz:'3X25',n:'1'}], ccTouched:cs.length>0}; }),
-      parking:{has:!!PROJ.park.size, baseBld:pIdx, baseSize:PROJ.park.size?UP(PROJ.park.size):'3X400'}};
+    const full=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!==''&&v!=null));   // שדה ריק כאן לא מוחק נתון שכבר מולא שם
+    if(F.other.length) F.notes.push(`חיבורים כלליים לפרויקט או במרתף לא הועברו: ${F.other.map(xs).join(', ')}.`);
+    const parking=F.park.has?full({has:true,baseAt:F.park.at,baseSize:UP(F.park.base),evSep:!!F.park.ev,evSize:UP(F.park.ev)}):(merge?{}:{has:false});
+    if(F.park.has&&!F.park.at) F.notes.push('לא נבחר כאן הבניין של חיבור החניון – יש לבחור אותו.');
+    return {project:full({name:P.name||'', iso:String(P.num||'').replace(/\D/g,'').slice(0,7), dev:P.client||'', city:P.city||''}),
+      buildings:F.buildings.map(b=>{ const c=b.coms.filter(x=>x.src!=='pub'), o=full({name:b.name,cat:b.cat,units:String(b.units||''),floors:String(b.floors||''),perFloor:String(b.perFloor||''),pubSize:UP(b.pub)});
+        if(!merge&&b.units) o.meters=b.units>100?'floors':'down';
+        if(b.coms.length>c.length) F.notes.push(`בניין ${b.name}: חיבור מבנה ציבור לא הועבר – יש להזין שטח ושימוש.`);
+        if(c.length){ const m={}; c.forEach(x=>m[UP(x.conn)]=(m[UP(x.conn)]||0)+x.count); o.com=true; o.comConns=Object.entries(m).map(([sz,n])=>({sz,n:String(n)})); o.ccTouched=true; }
+        return o; }), parking, notes:F.notes};
   }
 }
 function goTo(key){
-  const app=GO_APPS.find(a=>a.key===key); persist();
-  try{ localStorage.setItem('tiktin_handoff', JSON.stringify({to:key, ts:Date.now(), fromTitle:'מסמך פתיחת הזמנות', returnUrl:location.href.split('?')[0].split('#')[0], state:goState(key)})); }
+  const app=GO_APPS.find(a=>a.key===key); let merge=false; persist();
+  if(app.ls){ let o=null; try{ o=JSON.parse(localStorage.getItem(app.ls)||'null'); }catch(e){}
+    if(PROJ.list.length>12&&key!=='iec-transformers'){ alert(`באפליקציה ${app.no} אפשר עד 12 בניינים`); return; }
+    const nm=String(PROJ.project.name||'').trim(), on=String((o&&o.project&&typeof o.project==='object'?o.project.name:o&&o.project)||'').trim();
+    merge=!!(nm&&on===nm);
+    const has=on||(o&&(o.buildings||[]).some(b=>b.units||b.floors||b.kva||b.fl||b.band));
+    if(has&&!merge&&!confirm(`באפליקציה ${app.no} פתוח טופס אחר: ${on||'ללא שם'}.\nהמעבר יחליף אותו. אם הוא לא נשמר שם – כדאי לשמור קודם.\nלהחליף ולעבור?`)) return; }
+  try{ localStorage.setItem('tiktin_handoff', JSON.stringify({to:key, ts:Date.now(), merge, fromNo:'1.4', fromTitle:'פתיחת הזמנות', returnUrl:location.href.split('?')[0].split('#')[0], state:goState(key,merge)})); }
   catch(e){ alert('לא ניתן להעביר את הנתונים בדפדפן זה'); return; }
   location.href = APPS_BASE + app.repo + '/?handoff=1';
 }
@@ -1266,7 +1298,7 @@ function allSecs(){ if(!LAST) recalc(); return sections(LAST.O, LAST.iss); }
 function rTable(head, rows, opt={}){
   const fs = opt.fs||'9.5pt';
   const th = head.map(h=>`<th style="background:${RC.dark};color:#fff;border:1px solid ${RC.dark};padding:5px 4px;font-size:${fs};font-weight:bold;text-align:center">${esc(h)}</th>`).join('');
-  const tr = rows.map((r,i)=>`<tr>${r.map((c,j)=>`<td style="border:1px solid ${RC.line};padding:4px;font-size:${fs};text-align:${opt.wide===j?'right':'center'};background:${i%2?'#fafbfc':'#ffffff'}">${c===''||c==null?'–':esc(c)}</td>`).join('')}</tr>`).join('');
+  const tr = rows.map((r,i)=>`<tr>${r.map((c,j)=>`<td style="border:1px solid ${RC.line};padding:4px;font-size:${fs};text-align:${opt.wide===j?'right':'center'};background:${i%2?'#fafbfc':'#ffffff'}">${c===''||c==null?'–':escB(c)}</td>`).join('')}</tr>`).join('');
   return `<table dir="rtl" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%;direction:rtl">${th?`<tr>${th}</tr>`:''}${tr}</table>`;
 }
 function rTitle(n, t){ return `<table dir="rtl" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%;margin:14px 0 6px"><tr><td style="border-bottom:2px solid ${RC.red};padding:0 0 4px;font-size:13pt;font-weight:bold;color:${RC.dark};text-align:right"><span style="color:${RC.red}">${n}.</span> ${esc(t)}</td></tr></table>`; }
@@ -1282,6 +1314,8 @@ function rFooter(i,n){
     <td style="padding-top:5px;font-size:8pt;color:${RC.muted};text-align:right">טיקטין תכנון חשמל בע״מ · הופק ${todayStr()} · ${APP_SHORT} ${VERSION}</td>
     <td style="padding-top:5px;font-size:8pt;color:${RC.muted};text-align:left">עמוד ${i} מתוך ${n}</td></tr></table>`;
 }
+// גודל חיבור ואות של בניין נשארים בסדר הנכון בתוך משפט בעברית (30 × 3X25)
+const escB = v => String(v??'').split(/((?:\d+ × )?\d[Xx]\d+|[A-Za-z][A-Za-z0-9+]*)/).map((t,i)=>i%2?`<bdi dir="ltr" style="white-space:nowrap">${esc(t)}</bdi>`:esc(t)).join('');
 function secBlocks(secs){
   const blocks=[]; let n=0;
   secs.forEach(s=>{
@@ -1290,7 +1324,7 @@ function secBlocks(secs){
     if(s.kpi) h+=`<table dir="rtl" width="100%" cellspacing="6" cellpadding="0" style="width:100%;border-collapse:separate"><tr>${s.kpi.map(([k,v],i)=>`<td style="border:2px solid ${i?RC.line:RC.red};padding:8px 6px;text-align:center"><div style="font-size:9.5pt;color:${RC.muted}">${esc(k)}</div><div style="font-size:18pt;font-weight:bold;color:${i?RC.dark:RC.red}">${esc(v)}</div></td>`).join('')}</tr></table>`;
     if(s.method) h+=`<table dir="rtl" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%"><tr><td style="background:${RC.head};border:1px solid ${RC.line};padding:9px 12px;font-size:9pt;line-height:1.75;text-align:right">${s.method.map(([b,t])=>`<b>${b}</b>${esc(t)}`).join('<br>')}</td></tr></table>`;
     if(s.head){
-      const chunk=28;
+      const chunk=1000;
       for(let i=0;i<Math.max(1,s.rows.length);i+=chunk){ blocks.push((i?'':h)+rTable(s.head,s.rows.slice(i,i+chunk),{fs:s.small?'8pt':'9pt',wide:s.wide})); h=''; }
       if(s.note) blocks.push(`<div style="background:#fff8e6;border:1px solid #f0d48a;padding:6px 10px;font-size:8.5pt;line-height:1.6;text-align:right;margin-top:6px">${esc(s.note).replace(/\n/g,'<br>')}</div>`);
     } else blocks.push(h);
@@ -1311,8 +1345,12 @@ async function exportPdf(){
       pg.innerHTML=rHeader()+`<div class="rc"></div><div class="rf" style="position:absolute;left:42px;right:42px;bottom:24px"></div>`;
       host.appendChild(pg); pages.push(pg); return pg.querySelector('.rc'); };
     let rc=newPage();
-    for(const b of blocks){ const el=document.createElement('div'); el.innerHTML=b; rc.appendChild(el);
-      if(rc.offsetHeight>H && rc.children.length>1){ rc.removeChild(el); rc=newPage(); rc.appendChild(el); } }
+    for(const b of blocks){ let el=document.createElement('div'); el.innerHTML=b; rc.appendChild(el);
+      while(rc.offsetHeight>H){ const tb=el.lastElementChild, hd=tb&&tb.rows&&tb.querySelector('th')?tb.rows[0]:null, rest=[];   // טבלה ארוכה נחתכת בין שורות, והכותרת חוזרת בעמוד הבא
+        if(hd){ while(rc.offsetHeight>H && tb.rows.length>2){ const r=tb.rows[tb.rows.length-1]; rest.unshift(r); r.remove(); }
+          if(rest.length && rc.offsetHeight<=H && (tb.rows.length>3 || rc.children.length===1)){ const nx=document.createElement('div'), t2=tb.cloneNode(false); t2.appendChild(hd.cloneNode(true)); rest.forEach(r=>t2.appendChild(r)); nx.appendChild(t2); rc=newPage(); rc.appendChild(nx); el=nx; continue; }
+          rest.forEach(r=>tb.appendChild(r)); }
+        if(rc.children.length===1) break; rc.removeChild(el); rc=newPage(); rc.appendChild(el); } }
     pages.forEach((pg,i)=>pg.querySelector('.rf').innerHTML=rFooter(i+1,pages.length));
     const {jsPDF}=window.jspdf; const pdf=new jsPDF('p','mm','a4');
     for(let i=0;i<pages.length;i++){ const c=await html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff'}); if(i) pdf.addPage(); pdf.addImage(c.toDataURL('image/jpeg',0.93),'JPEG',0,0,210,297); }
@@ -2008,6 +2046,57 @@ document.getElementById('bDup').addEventListener('click',()=>{
   TK.toast('נפתח פרויקט חדש על בסיס הקודם – יש למלא את פרטי הפרויקט');
 });
 document.getElementById('bPrint').addEventListener('click',()=>{ recalc(); window.print(); });
+
+/* ---------- קליטת הטופס מאפליקציות 1.3, 2.1 ו-2.2 ----------
+   אותו פרויקט (לפי השם): מתעדכן רק מה שהגיע, וכל מה שהושלם כאן נשאר. בניינים מזוהים לפי שם */
+function takeForm(st,from,merge){
+  const N=[], gp=st.project&&typeof st.project==='object'?st.project:{name:st.project}, okC=z=>BIG.includes(z)||CONNS.includes(z);
+  if(!merge){ PROJ=defaultProj(); PROJ.list=[]; idbClear(); DOCSTORE={}; }
+  ['name','num','client','city'].forEach(k=>{ const v=String(gp[k]||'').trim(); if(v&&!String(PROJ.project[k]||'').trim()) PROJ.project[k]=v; });
+  const cntOf=b=>b.groups.reduce((s,g)=>s+(String(g.from).trim()===''||String(g.to).trim()===''?0:(num(g.to)-num(g.from)+1)*g.types.reduce((a,t)=>a+num(t.count),0)),0);
+  if(merge&&PROJ.list.length===1&&!cntOf(PROJ.list[0])&&!PROJ.list[0].floors&&!PROJ.list[0].pub&&!PROJ.extras.length) PROJ.list=[];
+  const old=PROJ.list.slice(), used=new Set(), at=new Map();
+  st.buildings.forEach((b,i)=>{ const o=old.find(x=>!used.has(x)&&nm0(x.building)===nm0(b.name)); if(o) used.add(o);
+    const s=o||defaultBuilding(i); if(!o){ const n=String(b.name||'').trim(); s.building=(/^\d+$|^[A-Za-zא-ת][\d'׳]*$/.test(n)?'בניין ':'')+(n||String(i+1)); PROJ.list.push(s); } at.set(b,s);
+    const nm=s.building, had=o?cntOf(o):0;
+    if(num(b.floors,0)>0) s.floors=String(num(b.floors));
+    if(CAT_LBL[b.cat]){ if(num(s.height,0)>0){ if(catEff(s)!==b.cat) N.push(`${nm}: ב-${from} הבניין הוא ${CAT_LBL[b.cat]}, וכאן לפי הגובה ${CAT_LBL[catEff(s)]} – יש לבדוק.`); } else s.cat=num(s.floors,0)>0&&catOf(s)===b.cat?'':b.cat; }
+    const z=String(b.pub||'').toLowerCase(); if(z){ if(BIG.includes(z)){ if(o&&s.pub&&s.pub!==z) N.push(`${nm}: החיבור הציבורי עודכן מ-${UP(s.pub)} ל-${UP(z)}.`); s.pub=z; } else N.push(`${nm}: חיבור ציבורי ${UP(z)} לא קיים בהזמנות – יש לבחור גודל.`); }
+    if(b.groups&&b.groups.length) s.groups=b.groups.map(g=>({from:String(g.from),to:String(g.to),types:g.types.map(t=>({count:String(t.count),rooms:t.rooms||'',area:t.area||'',conn:t.conn||'',auto:t.auto!==false}))}));
+    else if(had){ if(b.units&&had!==+b.units) N.push(`${nm}: כאן יש ${had} דירות וב-${from} ${b.units} – התמהיל שכאן נשאר, יש לבדוק.`); }
+    else if(b.list&&b.list.length){ const L=b.list, gs=[]; L.forEach((n,k)=>{ const g=gs[gs.length-1]; if(g&&g.n===n) g.to=k+1; else gs.push({n,from:k+1,to:k+1}); });
+      s.groups=gs.map(g=>({from:String(g.from),to:String(g.to),types:[{count:String(g.n),rooms:'',area:'',conn:'3x25',auto:true}]})); if(num(s.floors)<L.length) s.floors=String(L.length);
+      N.push(`${nm}: ב-${from} אין תמהיל דירות – מולאה כמות הדירות, כולן 3X25A. יש לעדכן את גדלי החיבור.`); }
+    else N.push(`${nm}: כמות הדירות לא הגיעה מ-${from} – יש למלא את מקבצי הקומות.`);
+    if(s.groups.some(g=>num(g.to)>num(s.floors))) N.push(`${nm}: יש מקבץ מעל ${s.floors||0} קומות – יש לבדוק את מספר הקומות.`); });
+  // מסחר ומבני ציבור: חיבור שכבר קיים כאן נשאר עם התיאור שלו; מתווסף או יורד רק ההבדל
+  st.buildings.forEach(b=>{ if(!Array.isArray(b.coms)) return; const i=PROJ.list.indexOf(at.get(b)), want=[];
+    b.coms.forEach(c=>{ const z=String(c.conn||'').toLowerCase(); if(!okC(z)||(merge&&c.src==='gen')) return; for(let k=0;k<Math.max(1,Math.round(num(c.count,1)));k++) want.push({z,t:SRC_X[c.src]||'com',gen:c.src==='gen'}); });
+    PROJ.extras.filter(x=>!xOnProj(x)&&bldIndexOf(x.loc)===i).forEach(x=>{ if(!x.size) return; const q=Math.max(1,Math.round(num(x.qty,1))), hit=[...want.filter(w=>w.z===x.size&&w.t===x.type),...want.filter(w=>w.z===x.size&&w.t!==x.type)].slice(0,q);
+      hit.forEach(w=>want.splice(want.indexOf(w),1));
+      if(hit.length<q&&from==='2.2'&&x.type==='public'){ N.push(`${PROJ.list[i].building}: ${xDesc(x)} ${UP(x.size)} – קיים כאן ולא ב-2.2, נשאר.`); return; }
+      if(hit.length<q){ N.push(`${PROJ.list[i].building}: ${xDesc(x)} ${UP(x.size)} – ב-${from} ${hit.length?'יש '+hit.length:'לא קיים'}, עודכן גם כאן.`); if(hit.length) x.qty=String(hit.length); else PROJ.extras.splice(PROJ.extras.indexOf(x),1); } });
+    const sum={}; want.forEach(w=>{ const k=w.t+'|'+w.z+'|'+w.gen; sum[k]=(sum[k]||0)+1; });
+    Object.entries(sum).forEach(([k,n])=>{ const [t,z,g]=k.split('|'), x=Object.assign(newExtra(),{type:t,assign:g==='true'?'project':'bld',loc:locShort(PROJ.list[i].building),size:z,qty:String(n)}); PROJ.extras.push(x);
+      const L=asgLock(x); if(L&&L!==x.assign){ x.assign=L; N.push(`${PROJ.list[i].building}: ${xDesc(x)} – שויך ${L==='bld'?'לבניין':'לכל הפרויקט'}, כמו שאר החיבורים מאותו סוג.`); } }); });
+  old.forEach(x=>{ if(!used.has(x)) N.push(`${x.building}: קיים כאן ולא ב-${from} – נשאר. אם הוסר, יש למחוק אותו.`); });
+  const k=st.park, K=PROJ.park; if(k&&k.has){
+    const z=String(k.base||'').toLowerCase(), e=String(k.ev||'').toLowerCase();
+    if(k.hv) N.push(`ב-${from} החניון בחיבור מתח גבוה – לא מולא כאן.`);
+    else { if(BIG.includes(z)){ if(K.size&&K.size!==z) N.push(`חיבור החניון עודכן מ-${UP(K.size)} ל-${UP(z)}.`); K.size=z; } else if(z) N.push(`חיבור חניון ${UP(z)} לא קיים בהזמנות – יש לבחור גודל.`);
+      const j=k.at&&k.at!=='trafo'?PROJ.list.findIndex(x=>nm0(x.building)===nm0(k.at)):-1; if(j>=0) K.loc=locShort(PROJ.list[j].building);
+      else if(k.at==='trafo') N.push(`ב-${from} מונה החניון צמוד לתחנת השנאים – יש לרשום כאן ליד איזה בניין.`); else if(!K.loc) N.push('יש לבחור באיזה בניין יהיה חיבור החניון.');
+      if(BIG.includes(e)){ K.evIncl=false; K.ev.size=e; if(!K.ev.loc) K.ev.loc=K.loc; } }
+  } else if(k&&k.has===false&&K.size) N.push(`ב-${from} אין חניון משותף – החיבור שכאן נשאר, יש לבדוק.`);
+  (st.notes||[]).forEach(x=>N.push(x));
+  if(!PROJ.list.length) PROJ.list=[defaultBuilding(0)];
+  PROJ.active=Math.min(PROJ.active,PROJ.list.length-1); S=PROJ.list[PROJ.active]; fullRender(); return N;
+}
+if(TK_HANDOFF&&TK_HANDOFF.state&&Array.isArray(TK_HANDOFF.state.buildings)){ const keep=JSON.stringify(PROJ);
+  try{ const N=takeForm(TK_HANDOFF.state,TK_HANDOFF.fromNo,!!TK_HANDOFF.merge), d=document.createElement('div'); d.id='hoNote'; d.className='imphelp';
+    d.innerHTML=`<b>הנתונים מולאו מאפליקציה ${esc(TK_HANDOFF.fromNo)} – ${esc(TK_HANDOFF.fromTitle)}${TK_HANDOFF.merge?' (מה שכבר הושלם כאן נשמר)':''}.</b>${N.length?`<ul style="margin:6px 0 0;padding-inline-start:20px">${N.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<button type="button" class="btn small" style="margin-top:6px">סגירה</button>`;
+    d.querySelector('button').onclick=()=>d.remove(); document.querySelector('main').before(d); }
+  catch(e){ PROJ=projFrom(JSON.parse(keep)); S=PROJ.list[PROJ.active]; fullRender(); alert('קליטת הנתונים מהאפליקציה הקודמת נכשלה – הטופס שהיה כאן נשאר.'); } }
 document.getElementById('bMail').addEventListener('click',()=>{ recalc();
   const P=PROJ.project, O=LAST.O, iss=LAST.iss;
   const lines=['מסמך פתיחת הזמנות חברת חשמל','פרויקט: '+(P.name||'–')+(P.num?' ('+P.num+')':''),'לקוח: '+(P.client||'–'),'','הזמנות לפתיחה ('+O.orders.length+'):',
