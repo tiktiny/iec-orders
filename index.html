@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{
-  --red:#c8202f; --orange:#f07a24; --ink:#1f2328; --muted:#5f6670; --line:#d5d9de;
+  --red:#c8202f; --redfill:#d65863; --orange:#f07a24; --ink:#1f2328; --muted:#5f6670; --line:#d5d9de;
   --bg:#f4f5f7; --card:#ffffff; --ok:#1d7a3a; --bad:#c8202f; --c95:#1f5fbf; --c240:#8a3ab9;
   --h:40px;
   color-scheme: light;
@@ -27,14 +27,14 @@ html,body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font-
 @media (max-width:1000px){.ihgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.ihgrid{grid-template-columns:1fr}}
 .imphelp ul{margin:4px 0 0;padding-inline-start:18px}
-.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary{background:var(--redfill);border-color:var(--redfill);color:#fff}
 .btn.small{height:32px;padding:0 10px;font-size:13px}
 main{padding:14px 16px;display:grid;grid-template-columns:minmax(380px,520px) 1fr;gap:14px;align-items:start}
 @media (max-width:1000px){main{grid-template-columns:1fr}}
 main>section,.alts>*,.two>*{min-width:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
 .card h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
-.card h2 .num{background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.card h2 .num{background:var(--redfill);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
 .ro{height:var(--h);border:1px solid var(--line);border-radius:7px;background:#fff;display:flex;align-items:center;padding:0 10px;color:var(--ink);font-weight:600}
 .ro.hl{border-color:var(--red);color:var(--red)}
 .card h3{font-size:14px;margin:12px 0 8px}
@@ -51,7 +51,7 @@ label.f > span.lbl{min-height:2.6em;display:flex;align-items:flex-end;line-heigh
 .fld input:focus,.fld select:focus{outline:2px solid #f3b38a;border-color:var(--orange)}
 .fld .x{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:20px;height:20px;border:0;border-radius:50%;background:#e9ecef;color:#555;font-size:13px;line-height:20px;text-align:center;cursor:pointer;padding:0}
 .fld select + .x{left:4px}
-.fld .x:hover{background:var(--red);color:#fff}
+.fld .x:hover{background:var(--redfill);color:#fff}
 details.help{margin-top:6px}
 details.help summary{cursor:pointer;color:var(--red);font-size:13px;list-style:none;display:inline-flex;align-items:center;gap:4px}
 details.help summary::before{content:"ⓘ";font-size:14px}
@@ -62,7 +62,7 @@ details.help div{font-size:13px;color:var(--muted);line-height:1.6;background:#f
 .trow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 36px;gap:8px;align-items:end;margin-bottom:6px}
 @media (max-width:560px){.trow{grid-template-columns:repeat(2,minmax(0,1fr))}.trow .del{justify-self:start}}
 .del{height:var(--h);width:36px;border:1px solid var(--line);background:#fff;border-radius:7px;cursor:pointer;color:var(--muted);font-size:16px}
-.del:hover{color:#fff;background:var(--red);border-color:var(--red)}
+.del:hover{color:#fff;background:var(--redfill);border-color:var(--redfill)}
 .ok{color:var(--ok)} .bad{color:var(--bad);font-weight:600}
 .alts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:1300px){.alts{grid-template-columns:1fr}}
@@ -89,7 +89,7 @@ th{background:#f1f3f5;font-weight:600}
 .vzhead img{height:42px}
 .vzhead b{font-size:18px;flex:1;min-width:200px}
 .vzbtns{display:flex;gap:8px;flex-wrap:wrap}
-.vzb.on{background:var(--red);color:#fff;border-color:var(--red)}
+.vzb.on{background:var(--redfill);color:#fff;border-color:var(--redfill)}
 .vzbody{flex:1;min-height:0;overflow:auto;padding:8px;background:#fff}
 .vzbody svg{display:block;margin:0 auto;height:100%;width:auto;max-width:100%}
 @media (max-width:800px){.vzbody svg{height:auto;width:100%}}
@@ -107,7 +107,7 @@ th{background:#f1f3f5;font-weight:600}
 .tab{height:38px;padding:0 14px;border:1px solid var(--line);border-bottom:3px solid transparent;background:#fff;border-radius:8px 8px 0 0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
 .tab.on{border-bottom-color:var(--red);font-weight:700;color:var(--red)}
 .tab .tx{border:0;background:#eee;border-radius:50%;width:18px;height:18px;font-size:11px;line-height:18px;padding:0;cursor:pointer;color:#555}
-.tab .tx:hover{background:var(--red);color:#fff}
+.tab .tx:hover{background:var(--redfill);color:#fff}
 .tab.add{color:var(--muted)}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
 .dbox{background:#fff;border-radius:12px;padding:18px;max-width:900px;width:100%;max-height:90vh;overflow:auto}
@@ -147,7 +147,7 @@ main{grid-template-columns:minmax(0,1fr) !important}
 .bldwrap{margin-bottom:14px;border:2px solid var(--red);border-radius:12px;background:#fff;box-shadow:0 2px 10px rgba(200,32,47,.08);overflow:hidden}
 .bldwrap .tabs{padding:10px 12px 8px;background:#fdf3f3;border-bottom:1px solid #f1c9cc;gap:6px}
 .bldwrap .tab{height:34px;border:1px solid var(--line);border-radius:8px;background:#fff}
-.bldwrap .tab.on{background:var(--red);border-color:var(--red);color:#fff}
+.bldwrap .tab.on{background:var(--redfill);border-color:var(--redfill);color:#fff}
 .bldwrap .tab.on .tx{background:rgba(255,255,255,.25);color:#fff}
 .bldwrap .tab.add{border-style:dashed}
 .card.bldcard{border:0;border-radius:0;margin-bottom:0}
@@ -173,8 +173,12 @@ h3.sub{font-size:15px;margin:18px 0 6px;padding-top:12px;border-top:1px dashed v
 .catseg button.on small{color:#fff}
 .catseg button:first-child{border-inline-start:0}
 .catseg button:hover{background:#fdecee}
-.catseg button.on{background:var(--red);color:#fff}
+.catseg button.on{background:var(--redfill);color:#fff}
 div.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);min-width:0}
+input[data-gf]{direction:ltr;text-align:right}
+#belowCell .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.belowbtn{width:100%;height:var(--h);justify-content:center;font-weight:600}
+.belowbtn.on{border-color:var(--red);color:var(--red)}
 div.f > span.lbl{min-height:2.6em;display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 4px;line-height:1.3}
 @media (max-width:560px){#bldTypeCell{grid-column:1/-1}}
 #bldTypeSt{font-weight:400;color:var(--muted);font-size:12px}
@@ -226,7 +230,7 @@ main,.imphelp,footer{zoom:var(--fz,1)}
 .rb:hover{background:var(--bg);border-color:var(--line)}
 .rb:focus-visible,.fz button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
 .rb:disabled{opacity:.45;cursor:not-allowed}
-.rb.main{background:var(--red);color:#fff}
+.rb.main{background:var(--redfill);color:#fff}
 .rb.main svg{stroke:#fff}
 .rb.main:hover{background:#a31724;border-color:#a31724}
 .rb.go{background:#fff4e8;border-color:var(--orange)}
@@ -412,10 +416,11 @@ body.tkprint #inputs,body.tkprint #results>.card~.card,body.tkprint footer{displ
       <b>חיבור ציבורי</b> – החיבור לשטחים המשותפים של הבניין, נכלל בהזמנה של אותו בניין.<br>
       סה״כ הדירות ופירוט החיבורים מחושבים אוטומטית ממקבצי הקומות.
     </div></details>
-    <div class="grid g3" id="bldGrid">
+    <div class="grid g4" id="bldGrid">
       <label class="f"><span class="lbl">שם בניין / כניסה</span><span class="fld"><input id="building" type="text" title="כך יופיע הבניין בכתובת החיבור, למשל בניין A"></span></label>
       <label class="f"><span class="lbl">מספר קומות מעל קומת קרקע</span><span class="fld"><input id="floors" type="text" inputmode="numeric" title="הקומה העליונה. קומת קרקע = 0"></span></label>
       <label class="f"><span class="lbl">גובה רצפת קומת המגורים האחרונה [מ׳]</span><span class="fld"><input id="height" type="text" inputmode="decimal" title="הגובה הקובע: מרצפת קומת הכניסה (קרקע) עד רצפת קומת המגורים האחרונה. אם ריק – מוערך לפי מספר הקומות (כ-2.9 מ׳ לקומה)"></span></label>
+      <div class="f" id="belowCell"></div>
     </div>
     <div class="grid g4 bldsum" style="margin-top:10px">
       <label class="f"><span class="lbl">סה״כ דירות בבניין – מחושב</span><span class="ro hl" id="unitsTotal" title="מחושב אוטומטית ממקבצי הקומות">0</span></label>
@@ -532,8 +537,8 @@ body.tkprint #inputs,body.tkprint #results>.card~.card,body.tkprint footer{displ
   <div style="display:flex;gap:8px;margin-top:12px"><button class="btn primary" id="impOk">קליטה לטופס</button><button class="btn" id="impCancel">ביטול</button></div></div></div>
 <footer>טיקטין תכנון חשמל · <span id="ver2"></span></footer>
 <script>
-const VERSION = 'V16';
-const VDATE = '16.12.2026';
+const VERSION = 'V17';
+const VDATE = '17.12.2026';
 const APP_TITLE = 'מסמך פתיחת הזמנות חברת חשמל לפרויקט';
 const APP_SHORT = 'פתיחת הזמנות חח״י';
 const FORMAT_ID = 'tiktin-iec-orders';
@@ -681,7 +686,7 @@ function fixedSet(k,v){ try{ const o=fixedGet(); o[k]=v; localStorage.setItem('t
 
 /* ---------- state ---------- */
 function defaultBuilding(i){
-  return {building:'בניין '+String.fromCharCode(65+(i||0)), floors:'', height:'', cat:'', meters:'', pub:'',
+  return {building:'בניין '+String.fromCharCode(65+(i||0)), floors:'', below:'', height:'', cat:'', meters:'', pub:'',
     groups:[{from:'',to:'',types:[{count:'',rooms:'',area:'',conn:'',auto:true}]}]};
 }
 function defaultProj(){
@@ -791,8 +796,8 @@ function renderGroups(){
       <div class="ghead">מקבץ ${gi+1} <span class="st" id="gst${gi}"></span><span style="flex:1"></span>
         <button class="btn small" data-act="delg" title="מחיקת המקבץ">מחיקה</button></div>
       <div class="grid g2" style="margin-bottom:8px">
-        <label class="f"><span class="lbl">מקומה</span>${fld(`<input data-gf="from" inputmode="numeric" value="${g.from}" title="קומה ראשונה במקבץ (קרקע = 0)">`)}</label>
-        <label class="f"><span class="lbl">עד קומה</span>${fld(`<input data-gf="to" inputmode="numeric" value="${g.to}" title="קומה אחרונה במקבץ">`)}</label>
+        <label class="f"><span class="lbl">מקומה</span>${fld(`<input data-gf="from" ${belowOf(S)?'':'inputmode="numeric"'} value="${g.from}" title="קומה ראשונה במקבץ (קרקע = 0, מתחת לכניסה: -1, -2 …)">`)}</label>
+        <label class="f"><span class="lbl">עד קומה</span>${fld(`<input data-gf="to" ${belowOf(S)?'':'inputmode="numeric"'} value="${g.to}" title="קומה אחרונה במקבץ">`)}</label>
       </div>
       ${g.types.map((t,ti)=>`
       <div class="trow" data-t="${ti}">
@@ -828,15 +833,18 @@ function renderGroups(){
   enhance(box);
 }
 document.getElementById('addGroup').addEventListener('click',()=>{
-  const last=S.groups[S.groups.length-1]; const st = last? num(last.to)+1 : 0;
+  const last=S.groups[S.groups.length-1]; const st = last? num(last.to)+1 : -belowOf(S);
   S.groups.push({from:st,to:Math.max(st,num(S.floors)),types:[{count:'',rooms:'5',area:'',conn:'3x25',auto:true}]});
   renderGroups(); recalc();
 });
 
 /* ---------- building calculation ---------- */
+/* קומות מגורים מתחת לכניסה הקובעת: -1, -2 … (כפתור "דירות מתחת לכניסה הקובעת") */
+const belowOf = b => Math.max(0, Math.min(9, Math.round(num(b&&b.below, 0))));
+const FL = f => { const n=num(f,NaN); return isFinite(n)&&n<0 ? 'מינוס '+(-n) : String(f); };
 function compute(b){
-  const N = Math.max(0, Math.min(150, Math.round(num(b.floors, 0))));
-  const floors=[]; for(let f=0; f<=N; f++) floors.push({f, g:null});
+  const N = Math.max(0, Math.min(150, Math.round(num(b.floors, 0)))), B = belowOf(b);
+  const floors=[]; for(let f=-B; f<=N; f++) floors.push({f, g:null});
   const gErr=[];
   b.groups.forEach((g,gi)=>{
     const a=Math.round(num(g.from,NaN)), z=Math.round(num(g.to,NaN));
@@ -844,14 +852,14 @@ function compute(b){
     if(String(g.from).trim()===''&&String(g.to).trim()===''){ gErr[gi]={err:'',n:0,p:0,empty:true}; return; }
     if(!isFinite(a)||!isFinite(z)) err='חסרות קומות';
     else if(a>z) err='שגיאה: התחלה אחרי סיום';
-    else if(a<0) err='שגיאה: מתחת לקרקע';
+    else if(a<-B) err=B?`שגיאה: מתחת לקומה -${B}`:'שגיאה: מתחת לקרקע – יש ללחוץ "דירות מתחת לכניסה הקובעת"';
     else if(z>N) err='שגיאה: מעל מספר הקומות';
     else { for(let gj=0; gj<b.groups.length; gj++){ if(gj===gi) continue; const a2=num(b.groups[gj].from,NaN), b2=num(b.groups[gj].to,NaN);
       if(isFinite(a2)&&isFinite(b2)&&a2<=z&&b2>=a){ err='שגיאה: חפיפת קומות עם מקבץ '+(gj+1); break; } } }
     let n=0,p=0; g.types.forEach(t=>{ const c=Math.max(0,Math.round(num(t.count))); n+=c; p+=c*demand(t.rooms,t.conn).p; });
     gErr[gi]={err,n,p};
     if(err && !/^שגיאה: חפיפת/.test(err)) return;
-    for(let f=Math.max(0,a); f<=Math.min(N,z); f++){ if(floors[f].g===null) floors[f].g=gi; }
+    for(let f=Math.max(-B,a); f<=Math.min(N,z); f++){ if(floors[f+B].g===null) floors[f+B].g=gi; }
   });
   const byConn={}, byRooms={}; let units=0, kva=0, noConn=0;
   floors.forEach(fl=>{ if(fl.g===null) return; b.groups[fl.g].types.forEach(t=>{ const c=Math.max(0,Math.round(num(t.count))); if(!c) return;
@@ -859,7 +867,7 @@ function compute(b){
     if(t.conn) byConn[t.conn]=(byConn[t.conn]||0)+c; else noConn+=c;
     const rk=t.rooms?ROOM_LBL[t.rooms]+' חד׳':'ללא חדרים'; byRooms[rk]=(byRooms[rk]||0)+c; }); });
   const meters = '';   // מיקום המונים הוסר מהטופס (בקשת יובל 24.11.2026)
-  return {N, gErr, units, kva, byConn, byRooms, noConn, meters, metersAuto:false};
+  return {N, B, gErr, units, kva, byConn, byRooms, noConn, meters, metersAuto:false};
 }
 const connStr = bc => CONNS.filter(c=>bc[c]).map(c=>`${bc[c]} × ${c.toUpperCase()}`).join('; ');
 
@@ -1033,9 +1041,9 @@ function renderDocs(){
 /* ---------- orders ---------- */
 function leaderCode(){ const l=LEADERS.find(([n])=>n===PROJ.project.leader); return l?l[1]:''; }
 function addrTail(){ const P=PROJ.project; return ` פרויקט ${(P.name||'').trim()||'…'} ${(P.city||'').trim()||'…'}`; }
-/* כתובת החיבור: קוד ראש הצוות בהתחלה, ואם ארוכה מ־50 תווים – נחתכת בסופה (רצוי בסוף מילה) */
+/* כתובת החיבור: קוד ראש הצוות בהתחלה (רק אם נבחר ראש צוות), ואם ארוכה מ־50 תווים – נחתכת בסופה (רצוי בסוף מילה) */
 const ADDR_MAX=50;
-function fitAddr(body){ const full=`[${leaderCode()||'—'}] ${body}`.replace(/\s+/g,' ').trim(); if(full.length<=ADDR_MAX) return {addr:full, full, cut:false};
+function fitAddr(body){ const lc=leaderCode(), full=`${lc?`[${lc}] `:''}${body}`.replace(/\s+/g,' ').trim(); if(full.length<=ADDR_MAX) return {addr:full, full, cut:false};
   let a=full.slice(0,ADDR_MAX); const sp=a.lastIndexOf(' '); if(full[ADDR_MAX]!==' ' && sp>=ADDR_MAX*0.7) a=a.slice(0,sp); return {addr:a.trim(), full, cut:true}; }
 function buildOrders(){
   const P=PROJ.project, tail=addrTail(), out=[];
@@ -1117,7 +1125,7 @@ function sections(O, iss){
   secs.push({title:'סיכום', kpi:[['הזמנות לפתיחה',ord.length],['הזמנות קבועות',perm],['בניינים',PROJ.list.length],['סה״כ דירות',units],['סה״כ חיבורים',conns]]});
   secs.push({title:'בניינים ודירות', head:['בניין','קומות','דירות','3X25','3X40','3X63','3X80','3X100','אחר','חיבור ציבורי'],
     rows:PROJ.list.map((b,i)=>{ const R=O.calcs[i]; const other=Object.entries(R.byConn).filter(([c])=>!['3x25','3x40','3x63','3x80','3x100'].includes(c)).map(([c,n])=>`${n}×${c.toUpperCase()}`).join(' ');
-      return [bldName(b,i), R.N, R.units, R.byConn['3x25']||'', R.byConn['3x40']||'', R.byConn['3x63']||'', R.byConn['3x80']||'', R.byConn['3x100']||'', other, b.pub?b.pub.toUpperCase():'–']; }),
+      return [bldName(b,i), R.B?`${R.N} ועוד ${R.B} מתחת לכניסה`:R.N, R.units, R.byConn['3x25']||'', R.byConn['3x40']||'', R.byConn['3x63']||'', R.byConn['3x80']||'', R.byConn['3x100']||'', other, b.pub?b.pub.toUpperCase():'–']; }),
     note:'החיבור הציבורי של כל בניין נכלל בהזמנה של אותו בניין.'});
   const repX=[...parkItems().filter(x=>x.size), ...PROJ.extras];
   if(repX.length) secs.push({title:'חניון, מסחר, משרדים ומבני ציבור', head:['סוג','מיקום','שיוך החיבור','תיאור','גודל','כמות','אופן פתיחה','הערות'],
@@ -1159,7 +1167,15 @@ function recalc(){
   updIecBtn(iss);
   document.getElementById('report').innerHTML = secBlocks(sections(O,iss),true).join('');
 }
-function fullRender(){ renderTabs(); renderProject(); loadTop(); renderGroups(); renderExtras(); renderTemp(); renderDecl(); renderDocs(); enhance(document.getElementById('inputs')); recalc(); }
+function renderBelow(){
+  const c=document.getElementById('belowCell'); if(!c) return; const B=belowOf(S);
+  if(!B){ c.innerHTML=`<span class="lbl">קומות מתחת לכניסה</span><button type="button" class="btn belowbtn" id="belowOn" title="בבניין יש דירות בקומות מתחת לכניסה הקובעת – לחיצה מאפשרת להגדיר כמה קומות (-1, -2 …)">＋ דירות מתחת לכניסה הקובעת</button>`;
+    c.querySelector('#belowOn').addEventListener('click',()=>{ S.below='1'; renderBelow(); renderGroups(); recalc(); const el=document.getElementById('below'); if(el){ el.focus(); el.select(); } }); return; }
+  c.innerHTML=`<span class="lbl">קומות מתחת לכניסה (מינוס 1${B>1?`–${B}`:''})</span>${fld(`<input id="below" type="text" inputmode="numeric" value="${B}" title="כמה קומות דירות יש מתחת לכניסה הקובעת. הקומות נקראות -1, -2 … ריק – אין דירות מתחת לכניסה">`)}`;
+  const el=c.querySelector('#below'); bind(el,()=>{ const v=el.value.replace(/[^\d]/g,''); S.below=v; if(!belowOf(S)){ renderBelow(); } else { const l=c.querySelector('.lbl'); if(l) l.innerHTML=`קומות מתחת לכניסה (מינוס 1${belowOf(S)>1?`–${belowOf(S)}`:''})`; } renderGroups(); recalc(); });
+  enhance(c);
+}
+function fullRender(){ renderTabs(); renderProject(); loadTop(); renderBelow(); renderGroups(); renderExtras(); renderTemp(); renderDecl(); renderDocs(); enhance(document.getElementById('inputs')); recalc(); }
 
 /* ---------- מעבר לאפליקציות אחרות של המשרד, עם הנתונים שמולאו כאן ---------- */
 const APPS_BASE='https://tiktiny.github.io/';
@@ -1206,7 +1222,7 @@ function formState(){
   const notes=[], used=new Set();
   const buildings=PROJ.list.map((b,i)=>{ const R=compute(b), nm=bldName(b,i);
     const coms=PROJ.extras.filter(x=>x.size&&!xOnProj(x)&&bldIndexOf(x.loc)===i).map(x=>{ used.add(x); return {conn:x.size,count:Math.max(1,Math.round(num(x.qty,1))),...(X_SRC[x.type]?{src:X_SRC[x.type]}:{})}; });
-    return {name:nm0(nm)||nm, floors:R.N||'', units:R.units||'', perFloor:perFloorOf(b), cat:(R.N||num(b.height,0)>0||CAT_LBL[b.cat])?catEff(b):'', pub:b.pub||'', coms, list:[],
+    return {name:nm0(nm)||nm, floors:R.N||'', below:R.B||'', units:R.units||'', perFloor:perFloorOf(b), cat:(R.N||num(b.height,0)>0||CAT_LBL[b.cat])?catEff(b):'', pub:b.pub||'', coms, list:[],
       groups:R.units?b.groups.filter(g=>String(g.from).trim()!==''&&String(g.to).trim()!==''&&g.types.some(t=>num(t.count)>0)).map(g=>({from:g.from,to:g.to,types:g.types.filter(t=>num(t.count)>0).map(t=>({count:t.count,rooms:t.rooms||'',roomsEst:num(t.area,0)>0?roomsByArea(t.area):'',area:t.area||'',conn:t.conn||'',auto:t.auto}))})):[]}; });
   const K=PROJ.park, at=bldIndexOf(K.loc);
   return {project:PROJ.project.name||'', buildings, other:PROJ.extras.filter(x=>x.size&&!used.has(x)), notes,
@@ -1224,7 +1240,7 @@ function goState(key,merge){
     let idx=PROJ.list.map((b,j)=>j).filter(j=>compute(PROJ.list[j]).units>100);
     if(!idx.length) idx=PROJ.list.map((b,j)=>j);
     return {project:P.name||'', active:Math.max(0,idx.indexOf(i)), list:idx.map(j=>{ const bb=PROJ.list[j];
-      return {project:P.name||'', building:bldName(bb,j), floors:compute(bb).N, jordan:'no',
+      return {project:P.name||'', building:bldName(bb,j), floors:compute(bb).N, below:belowOf(bb)?String(belowOf(bb)):'', jordan:'no',
         groups:bb.groups.map(g=>({from:g.from, to:g.to, types:g.types.map(t=>({count:t.count, rooms:t.rooms||roomsByArea(t.area), area:t.area, conn:t.conn, auto:false}))}))}; })};
   }
   const F=formState(), xs=x=>`${xDesc(x)} ${UP(x.size)}`;
@@ -1634,7 +1650,7 @@ function recordsToBuildings(recs){
     const nF=r.f2-r.f1+1;
     // count over a floor range: if it is a total (not per floor) spread evenly when divisible
     const per = r.perFloor ? r.count : r.count/nF;
-    for(let f=r.f1;f<=r.f2;f++){ if(f<0) continue; (fm[f]=fm[f]||[]).push({rooms:r.rooms, area:isFinite(r.area)?Math.round(r.area):'', count:per}); } });
+    for(let f=r.f1;f<=r.f2;f++){ if(f<-9) continue; (fm[f]=fm[f]||[]).push({rooms:r.rooms, area:isFinite(r.area)?Math.round(r.area):'', count:per}); } });
   const out=[];
   byB.forEach((fm,name)=>{
     const floors=Object.keys(fm).map(Number).sort((a,b)=>a-b);
@@ -1642,7 +1658,7 @@ function recordsToBuildings(recs){
     const sig={}; floors.forEach(f=>{ const m=new Map(); fm[f].forEach(t=>{ const conn=defaultConn(roomsKey(t.rooms),t.area); const key=roomsKey(t.rooms)+'|'+t.area+'|'+conn; m.set(key,(m.get(key)||0)+t.count); }); fm[f]=[...m.entries()].map(([k,c])=>{ const [rooms,area,conn]=k.split('|'); return {rooms,area,conn,count:Math.round(c*100)/100}; }).sort((a,b)=>a.rooms.localeCompare(b.rooms)||String(a.area).localeCompare(String(b.area))); sig[f]=JSON.stringify(fm[f]); });
     const groups=[]; floors.forEach(f=>{ const g=groups[groups.length-1]; if(g && g.to===f-1 && g.sig===sig[f]) g.to=f; else groups.push({from:f,to:f,sig:sig[f],types:fm[f]}); });
     const units=floors.reduce((s,f)=>s+fm[f].reduce((a,t)=>a+t.count,0),0);
-    out.push({name, floors: floors.length?Math.max(...floors):0, units:Math.round(units), groups:groups.map(g=>({from:g.from,to:g.to,types:g.types.map(t=>({count:t.count,rooms:t.rooms,area:t.area,conn:t.conn,auto:true}))}))});
+    out.push({name, floors: floors.length?Math.max(0,...floors):0, below: floors.length?Math.max(0,-Math.min(...floors)):0, units:Math.round(units), groups:groups.map(g=>({from:g.from,to:g.to,types:g.types.map(t=>({count:t.count,rooms:t.rooms,area:t.area,conn:t.conn,auto:true}))}))});
   });
   return out.sort((a,b)=>String(a.name).localeCompare(String(b.name),'he',{numeric:true}));
 }
@@ -1676,7 +1692,7 @@ function matrixRecords(grids){
         const row=rows[k]; const fv=clean(row[fc]);
         if(KW.total.test(fv)) break;
         if(!/^-?\d+$/.test(fv)){ if(fv && k>i+2) break; continue; }
-        const floor=+fv; if(floor<0) continue;
+        const floor=+fv; if(floor<-9) continue;
         const units=Math.round(numOf(row[uc])); if(!(units>0)) continue;
         let apts=[]; for(let j=minC;j<=maxC;j++){ const v=numOf(row[j]); if(/^\d+(\.\d+)?$/.test(clean(row[j])) && v>=25 && v<=500) apts.push({j,v}); }
         // תאים ממוזגים (דירה אחת על שתי עמודות) – מאחדים ערכים זהים סמוכים עד שמספר הדירות תואם לעמודת יח"ד
@@ -1696,7 +1712,7 @@ function matrixToBuildings(recs){
     floors.forEach(f=>{ const m=new Map(); fm[f].forEach(a=>m.set(a,(m.get(a)||0)+1)); fm[f]=[...m.entries()].sort((a,b)=>a[0]-b[0]).map(([area,count])=>({count,rooms:'',area,conn:defaultConn('',area),auto:true})); sig[f]=JSON.stringify(fm[f]); });
     const groups=[]; floors.forEach(f=>{ const g=groups[groups.length-1]; if(g && g.to===f-1 && g.sig===sig[f]) g.to=f; else groups.push({from:f,to:f,sig:sig[f],types:fm[f]}); });
     const units=floors.reduce((s,f)=>s+fm[f].reduce((a,t)=>a+t.count,0),0);
-    out.push({name, floors:floors.length?Math.max(...floors):0, units, groups:groups.map(g=>({from:g.from,to:g.to,types:g.types}))});
+    out.push({name, floors:floors.length?Math.max(0,...floors):0, below: floors.length?Math.max(0,-Math.min(...floors)):0, units, groups:groups.map(g=>({from:g.from,to:g.to,types:g.types}))});
   });
   return out.sort((a,b)=>String(a.name).localeCompare(String(b.name),'he',{numeric:true}));
 }
@@ -1752,13 +1768,14 @@ document.getElementById('fOrdLoad').addEventListener('change',async e=>{ const f
 
 /* ---------- טבלת פירוט דירות (Excel) ---------- */
 function floorMap(b){
-  const N=Math.max(0,Math.min(150,Math.round(num(b.floors,0)))), fl=[];
-  for(let f=0;f<=N;f++){ let g=null;
-    b.groups.forEach(gr=>{ if(g) return; const a=Math.round(num(gr.from,NaN)), z=Math.round(num(gr.to,NaN)); if(isFinite(a)&&isFinite(z)&&a<=f&&f<=z&&a>=0&&z<=N) g=gr; });
+  const N=Math.max(0,Math.min(150,Math.round(num(b.floors,0)))), B=belowOf(b), fl=[];
+  for(let f=-B;f<=N;f++){ let g=null;
+    b.groups.forEach(gr=>{ if(g) return; const a=Math.round(num(gr.from,NaN)), z=Math.round(num(gr.to,NaN)); if(isFinite(a)&&isFinite(z)&&a<=f&&f<=z&&a>=-B&&z<=N) g=gr; });
     const apts=[]; if(g) g.types.forEach(t=>{ const c=Math.max(0,Math.round(num(t.count))); for(let k=0;k<c;k++) apts.push(t.conn||''); });
     fl.push({f, apts}); }
   let n=0; fl.forEach(x=>{ x.nums=x.apts.map(()=>++n); });
-  return {N, fl};
+  const byF={}; fl.forEach(x=>byF[x.f]=x);
+  return {N, B, fl, byF};
 }
 document.getElementById('bAptXlsx').addEventListener('click',async()=>{
   try{ await loadLib('exceljs'); }catch(e){ alert('ספריית האקסל לא נטענה – בדוק חיבור לאינטרנט'); return; }
@@ -1783,7 +1800,7 @@ document.getElementById('bAptXlsx').addEventListener('click',async()=>{
   const bands=[]; { let cur=[], cw=0; blds.forEach(x=>{ const w=width(x)+1; if(cur.length && cw+w>30){ bands.push(cur); cur=[]; cw=0; } cur.push(x); cw+=w; }); if(cur.length) bands.push(cur); }
   let R0=5, endRow=5;
   bands.forEach(band=>{
-  const maxN=Math.max(0,...band.map(x=>x.m.N));
+  const maxN=Math.max(0,...band.map(x=>x.m.N)), maxB=Math.max(0,...band.map(x=>x.m.B));
   let col=1, bandEnd=R0;
   band.forEach(x=>{
     const w=width(x), c0=col, cL=col+w-1, nm=bldName(x.b,x.i), on=x.o?ordNoOf(x.o):'';
@@ -1791,13 +1808,13 @@ document.getElementById('bAptXlsx').addEventListener('click',async()=>{
     ws.mergeCells(R0+1,c0,R0+1,cL); const o=A(ws.getCell(R0+1,c0),{size:10,bold:true,color:on?'FFC8202F':'FF8A939C'}); o.value=on?`הזמנה ${on}`:'הזמנה: טרם נרשם מספר'; o.border=B;
     const h1=A(ws.getCell(R0+2,c0),{bold:true}); h1.value='מס׳ קומה'; h1.fill=fill('FFF3F4F6'); h1.border=B;
     if(w>1){ if(w>2) ws.mergeCells(R0+2,c0+1,R0+2,cL); const h2=A(ws.getCell(R0+2,c0+1),{bold:true}); h2.value='דירות – מספר דירה וגודל חיבור'; h2.fill=fill('FFF3F4F6'); h2.border=B; }
-    for(let f=maxN; f>=0; f--){ const r=R0+3+(maxN-f), fl=x.m.fl[f];
+    for(let f=maxN; f>=-maxB; f--){ const r=R0+3+(maxN-f), fl=x.m.byF[f];
       if(!fl) continue;
       const fc=A(ws.getCell(r,c0),{bold:true}); fc.value=f===0?'קומת קרקע':f; fc.fill=fill('FFF3F4F6'); fc.border=B;
       for(let k=0;k<w-1;k++){ const c=ws.getCell(r,c0+1+k); c.border=B;
         if(k<fl.apts.length){ A(c).value=`דירה ${fl.nums[k]}\n${fl.apts[k]?CONN_LBL(fl.apts[k]):'—'}`; c.fill=fill(cf(fl.apts[k])); } }
     }
-    let r=R0+3+maxN+2;
+    let r=R0+3+maxN+maxB+2;
     const sumRow=(lbl,val,bold)=>{ if(w>2) ws.mergeCells(r,c0,r,cL-1); const a=A(ws.getCell(r,c0),{h:'right',bold}); a.value=lbl; a.border=B; a.fill=fill('FFFAFBFC');
       const v=A(ws.getCell(r,w>1?cL:c0+1),{bold:true,color:'FFC8202F'}); v.value=val; v.border=B; r++; };
     sumRow('סה״כ דירות בבניין:', x.R.units, true);
@@ -1809,7 +1826,7 @@ document.getElementById('bAptXlsx').addEventListener('click',async()=>{
     if(!ws.getColumn(cL+1).width) ws.getColumn(cL+1).width=3;
     bandEnd=Math.max(bandEnd,r); col=cL+2;
   });
-  for(let f=maxN; f>=0; f--) ws.getRow(R0+3+(maxN-f)).height=30;
+  for(let f=maxN; f>=-maxB; f--) ws.getRow(R0+3+(maxN-f)).height=30;
   endRow=bandEnd; R0=bandEnd+2;
   });
   // הזמנות נפרדות
@@ -1904,8 +1921,8 @@ function importDialog(blds, fileName){
   const body=dlg.querySelector('.dbody');
   body.innerHTML = `<p style="margin:0 0 10px">בקובץ <b>${esc(fileName)}</b> נמצאו ${blds.length} בניינים. <b>סמן את הבניינים לפתיחת הזמנה</b> – לכל בניין מסומן תיפתח לשונית בטופס.</p>
    <div class="tblwrap"><table><thead><tr><th>לקליטה</th><th>בניין</th><th>קומות</th><th>יח״ד</th><th>מקבצים</th><th>פירוט</th></tr></thead><tbody>
-   ${blds.map((b,i)=>`<tr><td><input type="checkbox" data-i="${i}" checked style="width:20px;height:20px"></td><td><b>${esc(b.name)}</b></td><td>0–${b.floors}</td><td>${b.units}</td><td>${b.groups.length}</td>
-     <td style="text-align:right;font-size:12px">${b.groups.map(g=>`${g.from===g.to?'קומה '+g.from:'קומות '+g.from+'–'+g.to}: ${g.types.map(t=>`${t.count}×${t.rooms?ROOM_LBL[t.rooms]+' חד׳':''}${t.area?' '+t.area+' מ״ר':''}`).join(', ')}`).join('<br>')}</td></tr>`).join('')}
+   ${blds.map((b,i)=>`<tr><td><input type="checkbox" data-i="${i}" checked style="width:20px;height:20px"></td><td><b>${esc(b.name)}</b></td><td>${b.below?'מינוס '+b.below+' עד '+b.floors:'0–'+b.floors}</td><td>${b.units}</td><td>${b.groups.length}</td>
+     <td style="text-align:right;font-size:12px">${b.groups.map(g=>`${g.from===g.to?'קומה '+FL(g.from):'קומות '+FL(g.from)+(num(g.from)<0?' עד ':'–')+FL(g.to)}: ${g.types.map(t=>`${t.count}×${t.rooms?ROOM_LBL[t.rooms]+' חד׳':''}${t.area?' '+t.area+' מ״ר':''}`).join(', ')}`).join('<br>')}</td></tr>`).join('')}
    </tbody></table></div>
    <div class="muted" style="margin-top:8px">גודל החיבור נקבע אוטומטית לפי כללי ברירת המחדל, ומיקום המונים לפי כמות הדירות – אפשר לשנות אחרי הקליטה. מומלץ לעבור על המקבצים בכל לשונית.</div>`;
   dlg.style.display='flex';
@@ -1928,7 +1945,7 @@ document.getElementById('fImport').addEventListener('change',async e=>{
     if(!blds.length){ alert('לא נמצאה בקובץ טבלת דירות שאפשר לזהות.\nהטופס מחפש טבלה עם עמודת קומה ועמודת חדרים (או עמודות לפי סוגי דירות), ואם יש – עמודות בניין, שטח וכמות.'); return; }
     const sel=await importDialog(blds, f.name);
     if(!sel||!sel.length) return;
-    PROJ.list=sel.map((b,i)=>{ const st=defaultBuilding(i); st.building=(/^\d+$|^[A-Za-zא-ת]\d*$/.test(b.name)?'בניין ':'')+b.name; st.floors=b.floors; st.groups=b.groups; return st; });
+    PROJ.list=sel.map((b,i)=>{ const st=defaultBuilding(i); st.building=(/^\d+$|^[A-Za-zא-ת]\d*$/.test(b.name)?'בניין ':'')+b.name; st.floors=b.floors; st.below=b.below?String(b.below):''; st.groups=b.groups; return st; });
     PROJ.active=0; S=PROJ.list[0]; fullRender();
   } finally { btn.disabled=false; btn.innerHTML=old; }
 });
@@ -2068,6 +2085,7 @@ function takeForm(st,from,merge){
       s.groups=gs.map(g=>({from:String(g.from),to:String(g.to),types:[{count:String(g.n),rooms:'',area:'',conn:'3x25',auto:true}]})); if(num(s.floors)<L.length) s.floors=String(L.length);
       N.push(`${nm}: ב-${from} אין תמהיל דירות – מולאה כמות הדירות, כולן 3X25A. יש לעדכן את גדלי החיבור.`); }
     else N.push(`${nm}: כמות הדירות לא הגיעה מ-${from} – יש למלא את מקבצי הקומות.`);
+    { const mn=Math.min(0,...s.groups.map(g=>num(g.from,0))), bl=Math.max(num(b.below,0),-mn); if(bl>0) s.below=String(Math.min(9,Math.round(bl))); }
     if(s.groups.some(g=>num(g.to)>num(s.floors))) N.push(`${nm}: יש מקבץ מעל ${s.floors||0} קומות – יש לבדוק את מספר הקומות.`); });
   // מסחר ומבני ציבור: חיבור שכבר קיים כאן נשאר עם התיאור שלו; מתווסף או יורד רק ההבדל
   st.buildings.forEach(b=>{ if(!Array.isArray(b.coms)) return; const i=PROJ.list.indexOf(at.get(b)), want=[];
